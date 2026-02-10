@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Experience — Jay Jain</title>
+  <link rel="stylesheet" href="game.css">
+  <style>
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 24px; opacity: 0; }
+    .timeline-item::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      box-shadow: 0 0 20px rgba(57, 208, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hud">
+      <div class="logo">↪ JayJ Career Quest</div>
+      <div class="nav">
+        <a href="index.html">← Hub</a>
+        <a href="profile.html">Profile</a>
+        <a href="skills.html">Skills</a>
+        <a href="education.html">Education</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2 class="glow">⚔️ Professional Experience</h2>
+
+      <div class="timeline-item">
+        <h3>Manager Level 1 – SME Group</h3>
+        <p class="small" style="color:var(--accent2)"><strong>ICICI Bank, Mumbai</strong> | Sep 2025 – Present</p>
+        <ul>
+          <li>Prepared credit appraisal notes for SME borrowers with exposure up to ₹300 crore, evaluating cash flows, leverage, and working capital cycles.</li>
+          <li>Identified key financial and operational risks influencing credit structuring and sanction decisions.</li>
+          <li>Managed monthly MIS and variance analysis to track portfolio performance and early warning indicators.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Article Assistant</h3>
+        <p class="small" style="color:var(--accent2)"><strong>O P Totla & Co., Indore</strong> | Aug 2022 – Aug 2025</p>
+        <ul>
+          <li>Led statutory audit engagements for large PSU entities including IRFC (AUM ₹4.65 trillion) and South Eastern Coalfields Limited (Revenue ₹233 billion).</li>
+          <li>Executed Central Statutory Audit of Punjab & Sindh Bank, focusing on advances, income recognition, and regulatory compliance.</li>
+          <li>Conducted statutory and concurrent audits of 40+ branches, identifying short recoveries aggregating to ₹20 million.</li>
+          <li>Assisted in preparation of information memorandums and loan disbursal processes for housing finance clients.</li>
+        </ul>
+      </div>
+
+      <a class="back-link" href="index.html">← Back to Hub</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(document.body, { duration: 0.5, opacity: 0, ease: "power2.out" });
+
+    gsap.from(".content h2", {
+      duration: 0.8,
+      opacity: 0,
+      x: -30,
+      ease: "back.out"
+    });
+
+    // Timeline animation
+    gsap.from(".timeline-item", {
+      duration: 0.7,
+      opacity: 0,
+      x: -40,
+      stagger: 0.2,
+      ease: "back.out"
+    });
+
+    // Link transitions
+    document.querySelectorAll("a[href]").forEach(link => {
+      if (link.getAttribute("href").endsWith(".html")) {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          gsap.to(document.body, {
+            duration: 0.4,
+            opacity: 0,
+            onComplete: () => {
+              window.location.href = link.getAttribute("href");
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

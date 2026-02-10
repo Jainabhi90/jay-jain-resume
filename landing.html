@@ -1,0 +1,592 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jay Jain — Resume</title>
+  <style>
+    :root{
+      --bg:#0a0e27;
+      --card:#141829;
+      --accent:#39d0ff;
+      --accent2:#7b61ff;
+      --accent3:#ff6b6b;
+      --muted:#9fb3c8;
+      --border:rgba(255,255,255,0.05);
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      font-family:Inter,-apple-system,system-ui,Arial,sans-serif;
+      background:linear-gradient(135deg, #0a0e27 0%, #1a1535 50%, #0f1f2e 100%);
+      color:#e6f0ff;
+      overflow-x:hidden;
+    }
+
+    ::-webkit-scrollbar{width:10px}
+    ::-webkit-scrollbar-track{background:rgba(255,255,255,0.03)}
+    ::-webkit-scrollbar-thumb{background:rgba(57,208,255,0.3);border-radius:5px}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(57,208,255,0.6)}
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      padding:16px 40px;
+      background:rgba(10,14,39,0.8);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-weight:800;
+      color:var(--accent);
+      letter-spacing:1.2px;
+      font-size:18px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .level-badge{
+      font-size:12px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(57,208,255,0.1);
+      color:var(--accent);
+      font-weight:700;
+      border:1px solid rgba(57,208,255,0.3);
+    }
+
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:60px 40px;
+    }
+
+    /* Hero */
+    .hero{
+      text-align:center;
+      margin-bottom:100px;
+      padding:60px 0;
+    }
+
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:48px;
+      font-weight:700;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 20px 50px rgba(57,208,255,0.2);
+      border:2px solid var(--border);
+      margin:0 auto 24px;
+    }
+
+    .hero h1{
+      font-size:52px;
+      margin:0 0 12px 0;
+      color:var(--accent);
+      text-shadow:0 0 30px rgba(57,208,255,0.3);
+    }
+
+    .hero p{
+      font-size:18px;
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Sections */
+    section{
+      margin:100px 0;
+      padding:40px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid var(--border);
+      border-radius:20px;
+      backdrop-filter:blur(8px);
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+      opacity:0;
+      animation:slideIn 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+
+    @keyframes slideIn{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:none}
+    }
+
+    section:nth-child(3){animation-delay:0.1s}
+    section:nth-child(4){animation-delay:0.2s}
+    section:nth-child(5){animation-delay:0.3s}
+    section:nth-child(6){animation-delay:0.4s}
+
+    h2{
+      font-size:40px;
+      margin:0 0 24px 0;
+      color:var(--accent);
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    h2::before{
+      content:"";
+      width:8px;
+      height:8px;
+      background:var(--accent2);
+      border-radius:2px;
+      display:inline-block;
+    }
+
+    h3{
+      font-size:20px;
+      margin:24px 0 8px 0;
+      color:var(--accent2);
+    }
+
+    p{
+      font-size:16px;
+      line-height:1.8;
+      color:#dae8f5;
+      margin:12px 0;
+    }
+
+    ul{
+      padding-left:24px;
+    }
+
+    li{
+      margin-bottom:12px;
+      color:#dae8f5;
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    /* Stats Grid */
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+      gap:20px;
+      margin:32px 0;
+    }
+
+    .stat-card{
+      background:linear-gradient(135deg, rgba(57,208,255,0.15), rgba(123,97,255,0.15));
+      border:1px solid rgba(57,208,255,0.3);
+      padding:28px;
+      border-radius:12px;
+      text-align:center;
+      transition:all .3s ease;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(57,208,255,0.6);
+      box-shadow:0 15px 40px rgba(57,208,255,0.15);
+    }
+
+    .stat-number{
+      font-size:32px;
+      font-weight:800;
+      color:var(--accent);
+      margin-bottom:8px;
+    }
+
+    .stat-label{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* Skills Grid */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+      gap:16px;
+      margin:24px 0;
+    }
+
+    .skill-card{
+      background:linear-gradient(135deg, rgba(57,208,255,0.1), rgba(123,97,255,0.1));
+      border:1px solid rgba(57,208,255,0.3);
+      padding:20px;
+      border-radius:12px;
+      text-align:center;
+      transition:all .3s ease;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(57,208,255,0.6);
+      box-shadow:0 12px 30px rgba(57,208,255,0.15);
+    }
+
+    .skill-card h4{
+      margin:0 0 8px 0;
+      color:var(--accent);
+      font-size:16px;
+    }
+
+    .skill-card p{
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* Timeline */
+    .timeline{
+      position:relative;
+      padding-left:40px;
+    }
+
+    .timeline-item{
+      margin-bottom:32px;
+      position:relative;
+    }
+
+    .timeline-item::before{
+      content:"";
+      position:absolute;
+      left:-40px;
+      top:6px;
+      width:12px;
+      height:12px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius:50%;
+      box-shadow:0 0 20px rgba(57,208,255,0.5);
+    }
+
+    .timeline-item::after{
+      content:"";
+      position:absolute;
+      left:-34px;
+      top:30px;
+      width:2px;
+      height:calc(100% + 32px);
+      background:linear-gradient(180deg, var(--accent), transparent);
+    }
+
+    .timeline-item:last-child::after{
+      display:none;
+    }
+
+    /* Credentials */
+    .credential{
+      background:linear-gradient(135deg, rgba(57,208,255,0.08), rgba(123,97,255,0.08));
+      border-left:4px solid var(--accent);
+      padding:20px;
+      border-radius:8px;
+      margin:16px 0;
+      transition:all .3s ease;
+    }
+
+    .credential:hover{
+      transform:translateX(8px);
+      border-left-color:var(--accent2);
+      box-shadow:0 10px 30px rgba(57,208,255,0.1);
+    }
+
+    .credential h4{
+      margin:0 0 4px 0;
+      color:var(--accent);
+      font-size:16px;
+    }
+
+    .credential p{
+      margin:4px 0;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:60px 40px;
+      border-top:1px solid var(--border);
+      background:rgba(10,14,39,0.5);
+      margin-top:100px;
+    }
+
+    footer p{
+      margin:8px 0;
+      font-size:14px;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .wrap{
+        padding:40px 20px;
+      }
+      header{
+        padding:12px 20px;
+      }
+      h2{
+        font-size:28px;
+      }
+      h3{
+        font-size:18px;
+      }
+      .hero h1{
+        font-size:36px;
+      }
+      section{
+        padding:28px 20px;
+      }
+      .stats-grid{
+        grid-template-columns:repeat(2, 1fr);
+      }
+      .skills-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    /* Divider */
+    .divider{
+      width:60px;
+      height:3px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      margin:20px 0;
+      border-radius:999px;
+    }
+
+    /* Muted */
+    .muted{
+      color:var(--muted);
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">↪ JayJ Career Quest</div>
+    <div class="level-badge">LEVEL 1: HOME</div>
+  </header>
+
+  <div class="wrap">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="avatar">JJ</div>
+      <h1>Jay Jain</h1>
+      <p>Chartered Accountant · SME Credit & Financial Analysis</p>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="divider"></div>
+      <p>
+        Chartered Accountant with 3+ years of experience across SME credit appraisal, statutory audits of large public sector entities, and financial advisory assignments. Currently working with ICICI Bank SME Group, focusing on cash flow based lending, risk assessment, and credit underwriting.
+      </p>
+      <p>
+        Passionate about financial analysis, risk management, and delivering impactful insights that drive business decisions. Strong foundation in statutory compliance, internal controls, and strategic financial planning.
+      </p>
+
+      <h3>By the Numbers</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹300 Cr</div>
+          <div class="stat-label">Credit Exposure</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40+</div>
+          <div class="stat-label">Audits Conducted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">₹20 M</div>
+          <div class="stat-label">Recoveries Identified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="divider"></div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Manager Level 1 – SME Group</h3>
+          <p class="muted"><strong>ICICI Bank, Mumbai</strong> | Sep 2025 – Present</p>
+          <ul>
+            <li>Prepared credit appraisal notes for SME borrowers with exposure up to ₹300 crore, evaluating cash flows, leverage, and working capital cycles.</li>
+            <li>Identified key financial and operational risks influencing credit structuring and sanction decisions.</li>
+            <li>Managed monthly MIS and variance analysis to track portfolio performance and early warning indicators.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Article Assistant</h3>
+          <p class="muted"><strong>O P Totla & Co., Indore</strong> | Aug 2022 – Aug 2025</p>
+          <ul>
+            <li>Led statutory audit engagements for large PSU entities including IRFC (AUM ₹4.65 trillion) and South Eastern Coalfields Limited (Revenue ₹233 billion).</li>
+            <li>Executed Central Statutory Audit of Punjab & Sindh Bank, focusing on advances, income recognition, and regulatory compliance.</li>
+            <li>Conducted statutory and concurrent audits of 40+ branches, identifying short recoveries aggregating to ₹20 million.</li>
+            <li>Assisted in preparation of information memorandums and loan disbursal processes for housing finance clients.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="divider"></div>
+
+      <h3>Finance & Analysis</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Credit Appraisal</h4>
+          <p>SME lending & risk assessment</p>
+        </div>
+        <div class="skill-card">
+          <h4>Financial Analysis</h4>
+          <p>Statement & cash flow analysis</p>
+        </div>
+        <div class="skill-card">
+          <h4>Modelling</h4>
+          <p>DCF & LBO modelling</p>
+        </div>
+        <div class="skill-card">
+          <h4>MIS & Variance</h4>
+          <p>Portfolio tracking & reporting</p>
+        </div>
+      </div>
+
+      <h3>Technology & Tools</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Excel</h4>
+          <p>Advanced formulas & VBA</p>
+        </div>
+        <div class="skill-card">
+          <h4>Power BI</h4>
+          <p>Data visualization & dashboards</p>
+        </div>
+        <div class="skill-card">
+          <h4>SAP & Finacle</h4>
+          <p>Banking systems expertise</p>
+        </div>
+        <div class="skill-card">
+          <h4>MS Office</h4>
+          <p>Word, Excel, PowerPoint</p>
+        </div>
+      </div>
+
+      <h3>Professional Competencies</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Audit</h4>
+          <p>Statutory & internal audit</p>
+        </div>
+        <div class="skill-card">
+          <h4>Compliance</h4>
+          <p>Regulatory & banking norms</p>
+        </div>
+        <div class="skill-card">
+          <h4>Risk Analysis</h4>
+          <p>Credit & operational risk</p>
+        </div>
+        <div class="skill-card">
+          <h4>Banking Ops</h4>
+          <p>Portfolio & client management</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2>Education & Credentials</h2>
+      <div class="divider"></div>
+
+      <h3>Degrees</h3>
+      <div class="credential">
+        <h4>Chartered Accountant (CA)</h4>
+        <p>Institute of Chartered Accountants of India (ICAI) — Cleared in first attempt</p>
+      </div>
+      <div class="credential">
+        <h4>Bachelor of Commerce (B.Com)</h4>
+        <p>Devi Ahilya Vishwavidyalaya (DAVV), Indore — Scored 78.4%</p>
+      </div>
+
+      <h3>Certifications</h3>
+      <div class="credential">
+        <h4>SEBI Investor Awareness Certificate</h4>
+        <p>Securities and Exchange Board of India</p>
+      </div>
+      <div class="credential">
+        <h4>Fraud Prevention Certificate</h4>
+        <p>Oxford Home Study Centre</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Jay Jain</strong></p>
+    <p class="muted">Chartered Accountant | SME Credit & Financial Analysis</p>
+    <p class="muted" style="margin-top:16px;font-size:12px">© 2026 Jay Jain. All rights reserved. | <a href="mailto:ca.jainjay@gmail.com" style="color:var(--accent);text-decoration:none">ca.jainjay@gmail.com</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Page fade-in
+    gsap.from(document.body, { duration: 0.8, opacity: 0, ease: "power2.out" });
+
+    // Animate hero
+    gsap.from(".hero", {
+      duration: 0.8,
+      opacity: 0,
+      y: 40,
+      ease: "back.out"
+    });
+
+    // Animate sections on scroll
+    document.querySelectorAll("section").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        ease: "back.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 70%",
+          end: "top 30%",
+          scrub: false,
+          markers: false
+        }
+      });
+    });
+
+    // Animate cards on scroll
+    document.querySelectorAll(".stat-card, .skill-card, .credential").forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        ease: "back.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          end: "top 55%",
+          scrub: false,
+          markers: false
+        }
+      });
+    });
+  </script>
+</body>
+</html>

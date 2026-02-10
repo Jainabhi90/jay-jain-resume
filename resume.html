@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jay Jain | Chartered Accountant</title>
+
+<style>
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#0f1720;
+  --muted:#586069;
+  --accent:#0f62fe;
+  --shadow:0 10px 30px rgba(0,0,0,0.08);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  margin:0;
+  padding:32px 20px;
+  color:var(--text);
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  background:var(--card);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:28px;
+  animation:fadeIn 0.9s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:none}
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:24px;
+}
+@media(max-width:820px){
+  .grid{grid-template-columns:1fr}
+}
+
+.avatar{
+  width:90px;height:90px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:700;color:white;
+  background:linear-gradient(135deg,#0f62fe,#06b6d4);
+}
+
+h1{margin:0;font-size:28px}
+.role{color:var(--muted);margin-top:4px}
+
+.contact{font-size:14px;color:var(--muted);margin-top:10px}
+.contact a{color:var(--accent);text-decoration:none}
+
+.download{
+  display:inline-block;margin-top:14px;
+  padding:10px 16px;border-radius:8px;
+  border:1px solid rgba(0,0,0,0.1);
+  color:var(--accent);font-weight:600;
+  transition:all .2s ease;
+}
+.download:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(15,98,254,0.2);
+}
+
+.card{
+  background:#fbfcff;
+  padding:16px;
+  border-radius:12px;
+}
+
+.section-title{
+  font-size:14px;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  background:rgba(15,98,254,0.1);
+  color:var(--accent);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:13px;
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.tag:hover{transform:scale(1.08)}
+
+section{
+  margin-bottom:22px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all .6s ease;
+}
+section.visible{
+  opacity:1;
+  transform:none;
+}
+
+h2{
+  font-size:18px;
+  margin-bottom:10px;
+  position:relative;
+}
+h2::before{
+  content:"";
+  width:8px;height:8px;
+  background:var(--accent);
+  position:absolute;left:-18px;top:8px;
+  border-radius:2px;
+}
+
+.timeline{
+  border-left:2px solid #e5e7eb;
+  padding-left:16px;
+}
+.timeline-item{
+  margin-bottom:18px;
+  position:relative;
+}
+.timeline-item::before{
+  content:"";
+  width:10px;height:10px;
+  background:var(--accent);
+  border-radius:50%;
+  position:absolute;
+  left:-22px;top:6px;
+}
+
+.muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div style="display:flex;gap:16px;align-items:center">
+          <div class="avatar">JJ</div>
+          <div>
+            <h1>Jay Jain</h1>
+            <div class="role">Chartered Accountant · SME Credit & Financial Analysis</div>
+            <div class="contact">
+              Mumbai · <a href="mailto:ca.jainjay@gmail.com">Email</a> · <a href="#">LinkedIn</a>
+            </div>
+            <a class="download" href="Jay_Jain_CA_Resume.pdf" target="_blank">Download Resume</a>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title">Skills</div>
+          <div class="tags">
+            <div class="tag">Credit Appraisal</div>
+            <div class="tag">Cash Flow Analysis</div>
+            <div class="tag">DCF & LBO</div>
+            <div class="tag">MIS</div>
+            <div class="tag">Excel (Advanced)</div>
+            <div class="tag">Power BI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <section>
+        <h2>Profile</h2>
+        <p>
+          Chartered Accountant with 3+ years of experience in SME credit appraisal, statutory audits of large PSU entities, and financial advisory. Currently part of ICICI Bank SME Group, focused on cash-flow based lending and risk assessment.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>ICICI Bank – SME Group</h3>
+            <div class="muted">Manager Level 1 · Sep 2025 – Present</div>
+            <ul>
+              <li>Credit appraisal up to ₹300 crore exposure</li>
+              <li>Risk identification impacting sanction decisions</li>
+              <li>Portfolio MIS and early warning signals</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h3>O P Totla & Co.</h3>
+            <div class="muted">Articleship · Aug 2022 – Aug 2025</div>
+            <ul>
+              <li>Statutory audit of IRFC (₹4.65T AUM)</li>
+              <li>Central Statutory Audit – Punjab & Sindh Bank</li>
+              <li>40+ branch audits identifying ₹20M short recoveries</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("visible");
+    }
+  });
+},{threshold:0.2});
+
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>

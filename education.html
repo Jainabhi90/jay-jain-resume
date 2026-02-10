@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Education — Jay Jain</title>
+  <link rel="stylesheet" href="game.css">
+  <style>
+    .credential {
+      padding: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(57, 208, 255, 0.05), rgba(123, 97, 255, 0.05));
+      border: 1px solid rgba(57, 208, 255, 0.2);
+      margin-bottom: 16px;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .credential:hover {
+      transform: translateX(8px);
+      border-color: rgba(57, 208, 255, 0.5);
+      background: linear-gradient(135deg, rgba(57, 208, 255, 0.1), rgba(123, 97, 255, 0.1));
+    }
+    .credential h3 { margin: 0 0 6px 0; color: var(--accent); }
+    .credential p { margin: 0; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hud">
+      <div class="logo">↪ JayJ Career Quest</div>
+      <div class="nav">
+        <a href="index.html">← Hub</a>
+        <a href="profile.html">Profile</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2 class="glow">📜 Education & Credentials</h2>
+
+      <div style="margin-top: 24px">
+        <h3 style="color: var(--accent2); margin-bottom: 16px">Degrees</h3>
+        
+        <div class="credential">
+          <h3>Chartered Accountant (CA)</h3>
+          <p>Institute of Chartered Accountants of India (ICAI) — Cleared in first attempt</p>
+        </div>
+
+        <div class="credential">
+          <h3>Bachelor of Commerce (B.Com)</h3>
+          <p>Devi Ahilya Vishwavidyalaya (DAVV), Indore — Scored 78.4%</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px">
+        <h3 style="color: var(--accent2); margin-bottom: 16px">Certifications</h3>
+        
+        <div class="credential">
+          <h3>SEBI Investor Awareness Certificate</h3>
+          <p>Securities and Exchange Board of India</p>
+        </div>
+
+        <div class="credential">
+          <h3>Fraud Prevention Certificate</h3>
+          <p>Oxford Home Study Centre</p>
+        </div>
+      </div>
+
+      <a class="back-link" href="index.html">← Back to Hub</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(document.body, { duration: 0.5, opacity: 0, ease: "power2.out" });
+
+    gsap.from(".content h2", {
+      duration: 0.8,
+      opacity: 0,
+      x: -30,
+      ease: "back.out"
+    });
+
+    gsap.from(".credential", {
+      duration: 0.7,
+      opacity: 0,
+      x: -30,
+      stagger: 0.15,
+      ease: "back.out"
+    });
+
+    // Link transitions
+    document.querySelectorAll("a[href]").forEach(link => {
+      if (link.getAttribute("href").endsWith(".html")) {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          gsap.to(document.body, {
+            duration: 0.4,
+            opacity: 0,
+            onComplete: () => {
+              window.location.href = link.getAttribute("href");
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
